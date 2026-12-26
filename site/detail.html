@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product Specification | Cakrawala Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html#home"
+        ><img class="logo" src="img/aq.png" alt="Cakrawala Indonesia"
+      /></a>
+      <nav>
+        <a href="index.html#home" data-i18n="navHome">Beranda</a
+        ><a href="index.html#product" class="on" data-i18n="navProduct">Produk</a
+        ><a href="index.html#brands" data-i18n="navBrands">Merek</a
+        ><a href="index.html#contact" data-i18n="navContact">Kontak</a>
+      </nav>
+      <div class="flags">
+        <button type="button" class="flag-button" data-lang="id" aria-label="Bahasa Indonesia" title="Bahasa Indonesia">
+          <img src="img/flag-id.jpg" alt="Indonesia" />
+        </button>
+        <button type="button" class="flag-button" data-lang="en" aria-label="English" title="English">
+          <img src="img/flag-en.jpg" alt="English" />
+        </button>
+      </div>
+    </header>
+    <section class="dt">
+      <h1 id="t"></h1>
+      <p class="sub" style="text-align: center; color: var(--b)">
+        Spesifikasi produk
+      </p>
+      <div class="tabs">
+        <a href="detail.html?item=body" data-k="body">Body</a
+        ><a href="detail.html?item=hand" data-k="hand">Hand</a
+        ><a href="detail.html?item=foot" data-k="foot">Foot</a
+        ><a href="detail.html?item=fall" data-k="fall">Fall</a
+        ><a href="detail.html?item=head" data-k="head">Head</a
+        ><a href="detail.html?item=hearing" data-k="hearing">Hearing</a
+        ><a href="detail.html?item=eye" data-k="eye">Eye</a
+        ><a href="detail.html?item=resp" data-k="resp">Respiratory</a>
+      </div>
+      <img class="spec" id="i" alt="" />
+      <div class="nv">
+        <a href="index.html#product">&larr; Back to Products</a
+        ><a id="nx" href="#">Next &rarr;</a>
+      </div>
+    </section>
+    <script>
+      const I = {
+          body: "img/s-body.jpg",
+          hand: "img/s-hand.jpg",
+          foot: "img/s-foot.jpg",
+          fall: "img/s-fall.jpg",
+          head: "img/s-head.jpg",
+          hearing: "img/s-hearing.jpg",
+          eye: "img/s-eye.jpg",
+          resp: "img/s-resp.jpg",
+        },
+        N = {
+          body: "Body Protection",
+          hand: "Hand Protection",
+          foot: "Foot Protection",
+          fall: "Fall Protection",
+          head: "Head Protection",
+          hearing: "Hearing Protection",
+          eye: "Eye Protection",
+          resp: "Respiratory Protection",
+        },
+        K = Object.keys(I),
+        k = new URLSearchParams(location.search).get("item");
+      const c = I[k] ? k : "body";
+      document.querySelector(".dt").classList.toggle("body-spec", c === "body");
+      document.querySelector("#i").classList.toggle("spec-body", c === "body");
+      t.textContent = N[c] + " Specification";
+      i.src = I[c];
+      i.alt = N[c];
+      document.title = N[c] + " | Cakrawala Indonesia";
+      document
+        .querySelectorAll(".tabs a")
+        .forEach((a) => a.classList.toggle("on", a.dataset.k == c));
+      nx.href = "detail.html?item=" + K[(K.indexOf(c) + 1) % K.length];
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
